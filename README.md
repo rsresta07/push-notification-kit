@@ -8,9 +8,11 @@ A project-agnostic guide and copy-paste starter for **installable web apps (PWA)
 | Character | Small, strict, data-only push | Multi-platform push, install-guide CMS |
 | Sending | One token at a time (`client.Send`) | Multicast, 500 tokens per call (`SendEachForMulticast`) |
 | Payload | **Data-only**; the service worker builds the notification | **notification + data** plus webpush / APNs / Android blocks |
-| Scheduling | In-process ticker, key table for once-only delivery | No reminders (events only: direct messages, webhooks) |
+| What the original used it for | Timed reminders (ticker) and new-order alerts to staff | Direct messages and webhook-triggered alerts |
 | Install flow | Device detection, native prompt, static guides, snoozing banner | Same idea, plus **server-editable guide steps** and a push opt-in dialog |
 | Fallback | None | Legacy VAPID web push when a user has no FCM token |
+
+> **These columns describe the two original systems, not limits of the styles.** In the starter the style only decides how a message is *built and sent* (`PUSH_PAYLOAD_MODE`; single or multicast is picked automatically by recipient count). Whether you send *now* (`SendNow`), *later* (`Notify` with `SendAfter`) or *on a schedule* (a `Rule` run by the scheduler) is chosen per call and works the same with either style.
 
 The starter takes the strongest part of each and lets you switch between the two styles with one setting.
 
